@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="uk">
 <head>
@@ -160,6 +159,31 @@
             font-size: 0.8rem;
             color: var(--text-muted);
         }
+
+        #toast {
+            visibility: hidden;
+            min-width: 250px;
+            background-color: rgba(26, 31, 56, 0.95);
+            border: 1px solid var(--primary);
+            color: #fff;
+            text-align: center;
+            border-radius: 12px;
+            padding: 12px 16px;
+            position: fixed;
+            z-index: 1000;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+            font-size: 0.9rem;
+            opacity: 0;
+            transition: opacity 0.3s, visibility 0.3s;
+        }
+
+        #toast.show {
+            visibility: visible;
+            opacity: 1;
+        }
     </style>
 </head>
 <body>
@@ -180,40 +204,45 @@
             <h2>⚙️ General Android</h2>
             <div class="grid">
                 <a href="intent:#Intent;action=android.settings.SETTINGS;end" class="btn"><span class="icon">⚙️</span><span class="label">Open Settings</span></a>
-                <a href="tel:" class="btn"><span class="icon">📞</span><span class="label">Dial Pad (Standard)</span></a>
+                <a href="tel:" class="btn"><span class="icon">📞</span><span class="label">Dial Pad</span></a>
                 <a href="intent:#Intent;action=android.intent.action.DIAL;end" class="btn"><span class="icon">☎️</span><span class="label">Dialer Intent</span></a>
-                <a href="tel:*%2306%23" class="btn"><span class="icon">📲</span><span class="label">Secret Code *#06# (IMEI)</span></a>
-                <a href="tel:*%23*%234636%23*%23" class="btn"><span class="icon">📊</span><span class="label">Secret Code *#*#4636#*#*</span></a>
-                <a href="intent:#Intent;action=android.settings.TETHER_SETTINGS;end" class="btn"><span class="icon">🔗</span><span class="label">USB Tethering / Hotspot</span></a>
-                <a href="intent:#Intent;action=android.media.action.IMAGE_CAPTURE;end" class="btn"><span class="icon">📷</span><span class="label">Launch Camera (Photo)</span></a>
-                <a href="intent:#Intent;action=android.media.action.VIDEO_CAPTURE;end" class="btn"><span class="icon">🎥</span><span class="label">Launch Camera (Video)</span></a>
-                <a href="intent:#Intent;action=android.intent.action.VIEW;type=image/*;end" class="btn"><span class="icon">🖼️</span><span class="label">Open Gallery / Media</span></a>
+                <a href="intent:#Intent;action=android.media.action.STILL_IMAGE_CAMERA;end" class="btn"><span class="icon">📷</span><span class="label">Launch Camera</span></a>
+                <a href="intent:#Intent;action=android.media.action.VIDEO_CAMERA;end" class="btn"><span class="icon">🎥</span><span class="label">Launch Video Camera</span></a>
+                <a href="intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.APP_GALLERY;end" class="btn"><span class="icon">🖼️</span><span class="label">Open Gallery</span></a>
                 <a href="intent:#Intent;action=android.intent.action.INSERT;data=content://com.android.calendar/events;end" class="btn"><span class="icon">📅</span><span class="label">Add Calendar Event</span></a>
                 <a href="intent:#Intent;action=android.intent.action.PICK;type=vnd.android.cursor.dir/contact;end" class="btn"><span class="icon">👤</span><span class="label">Pick / Open Contacts</span></a>
                 <a href="sms:?body=" class="btn"><span class="icon">💬</span><span class="label">Send SMS</span></a>
                 <a href="intent:#Intent;action=android.intent.action.WEB_SEARCH;end" class="btn"><span class="icon">🔍</span><span class="label">Web Search</span></a>
-                <a href="intent:#Intent;action=android.print.PRINT_DIALOG;end" class="btn"><span class="icon">🖨️</span><span class="label">Print Document</span></a>
-                <a href="intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.APP_CALCULATOR;end" class="btn"><span class="icon">🔢</span><span class="label">Calculator (AOSP)</span></a>
+                <a href="intent:#Intent;action=android.settings.PRINT_SETTINGS;end" class="btn"><span class="icon">🖨️</span><span class="label">Print Settings</span></a>
+                <a href="intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.APP_CALCULATOR;end" class="btn"><span class="icon">🔢</span><span class="label">Calculator</span></a>
                 <a href="intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.HOME;end" class="btn"><span class="icon">🏠</span><span class="label">Home Launcher</span></a>
             </div>
         </div>
 
-        <!-- 2. Device Settings -->
+        <!-- 2. Device Settings & Diagnostics -->
         <div class="card">
-            <h2>🛠️ Device Settings</h2>
+            <h2>🛠️ Device Settings & Power</h2>
             <div class="grid">
                 <a href="intent:#Intent;action=android.settings.WIFI_SETTINGS;end" class="btn"><span class="icon">📶</span><span class="label">WiFi Settings</span></a>
+                <a href="intent:#Intent;action=android.settings.WIRELESS_SETTINGS;end" class="btn"><span class="icon">✈️</span><span class="label">Network & Aeromode</span></a>
+                <a href="intent:#Intent;action=android.settings.VPN_SETTINGS;end" class="btn"><span class="icon">🛡️</span><span class="label">VPN Settings</span></a>
+                <a href="intent:#Intent;action=android.settings.TETHER_SETTINGS;end" class="btn"><span class="icon">🔗</span><span class="label">USB Tethering / Hotspot</span></a>
                 <a href="intent:#Intent;action=android.settings.BLUETOOTH_SETTINGS;end" class="btn"><span class="icon">📡</span><span class="label">Bluetooth Settings</span></a>
                 <a href="intent:#Intent;action=android.settings.DISPLAY_SETTINGS;end" class="btn"><span class="icon">🖥️</span><span class="label">Display Settings</span></a>
                 <a href="intent:#Intent;action=android.settings.SOUND_SETTINGS;end" class="btn"><span class="icon">🔊</span><span class="label">Sound & Vibration</span></a>
-                <a href="intent:#Intent;action=android.settings.BATTERY_SAVER_SETTINGS;end" class="btn"><span class="icon">🔋</span><span class="label">Battery Saver Settings</span></a>
-                <a href="intent:#Intent;action=android.settings.DATA_USAGE_SETTINGS;end" class="btn"><span class="icon">📶</span><span class="label">Data Usage Settings</span></a>
+                <a href="intent:#Intent;action=android.intent.action.POWER_USAGE_SUMMARY;end" class="btn"><span class="icon">🔋</span><span class="label">Battery Diagnostics</span></a>
+                <a href="intent:#Intent;action=android.settings.BATTERY_SAVER_SETTINGS;end" class="btn"><span class="icon">⚡</span><span class="label">Battery Saver Settings</span></a>
+                <a href="intent:#Intent;action=android.settings.IGNORE_BATTERY_OPTIMIZATION_SETTINGS;end" class="btn"><span class="icon">🚀</span><span class="label">Battery Optimization Ignore</span></a>
+                <a href="intent:#Intent;action=android.settings.DATA_USAGE_SETTINGS;end" class="btn"><span class="icon">📊</span><span class="label">Data Usage Settings</span></a>
+                <a href="intent:#Intent;action=android.settings.INTERNAL_STORAGE_SETTINGS;end" class="btn"><span class="icon">💾</span><span class="label">Storage Settings</span></a>
                 <a href="intent:#Intent;action=android.settings.NOTIFICATION_SETTINGS;end" class="btn"><span class="icon">🔔</span><span class="label">Notification Settings</span></a>
+                <a href="intent:#Intent;action=android.settings.NOTIFICATION_LISTENER_SETTINGS;end" class="btn"><span class="icon">👂</span><span class="label">Notification Access</span></a>
                 <a href="intent:#Intent;action=android.settings.ACCESSIBILITY_SETTINGS;end" class="btn"><span class="icon">♿</span><span class="label">Accessibility Settings</span></a>
                 <a href="intent:#Intent;action=android.settings.APPLICATION_SETTINGS;end" class="btn"><span class="icon">📱</span><span class="label">Apps Management</span></a>
-                <a href="intent:#Intent;action=android.settings.MANAGE_ALL_APPLICATIONS_SETTINGS;end" class="btn"><span class="icon">📂</span><span class="label">All Files Access</span></a>
+                <a href="intent:#Intent;action=android.settings.MANAGE_ALL_FILES_ACCESS_PERMISSION;end" class="btn"><span class="icon">📂</span><span class="label">All Files Access (11+)</span></a>
+                <a href="intent:#Intent;action=android.settings.MANAGE_UNKNOWN_APP_SOURCES;end" class="btn"><span class="icon">📦</span><span class="label">Install Unknown Apps</span></a>
                 <a href="intent:#Intent;action=android.settings.USAGE_ACCESS_SETTINGS;end" class="btn"><span class="icon">📈</span><span class="label">Usage Access / Activity</span></a>
-                <a href="intent:#Intent;component=com.android.settings/.Settings$DevelopmentSettingsDashboardActivity;end" class="btn"><span class="icon">🔧</span><span class="label">Developer Options</span></a>
+                <a href="intent:#Intent;action=android.settings.APPLICATION_DEVELOPMENT_SETTINGS;end" class="btn"><span class="icon">🔧</span><span class="label">Developer Options</span></a>
                 <a href="intent:#Intent;action=android.settings.DEVICE_INFO_SETTINGS;end" class="btn"><span class="icon">ℹ️</span><span class="label">About Phone / Info</span></a>
                 <a href="intent:#Intent;action=android.settings.BACKUP_AND_RESET_SETTINGS;end" class="btn"><span class="icon">🔄</span><span class="label">Backup & Reset</span></a>
             </div>
@@ -224,15 +253,16 @@
             <h2>🔒 Lock Screen & Security</h2>
             <div class="grid">
                 <a href="intent:#Intent;action=android.settings.SECURITY_SETTINGS;end" class="btn"><span class="icon">🛡️</span><span class="label">Security Settings</span></a>
-                <a href="intent:#Intent;component=com.android.settings/.password.ChooseLockGeneric;end" class="btn"><span class="icon">🔑</span><span class="label">Choose Lock (Generic)</span></a>
                 <a href="intent:#Intent;action=android.app.action.SET_NEW_PASSWORD;end" class="btn"><span class="icon">🔢</span><span class="label">Set New PIN / Password</span></a>
+                <a href="intent:#Intent;component=com.android.settings/.password.ChooseLockGeneric;end" class="btn"><span class="icon">🔑</span><span class="label">Choose Lock (Legacy)</span></a>
                 <a href="intent:#Intent;action=android.settings.BIOMETRIC_ENROLL;end" class="btn"><span class="icon">👆</span><span class="label">Fingerprint / Biometrics</span></a>
                 <a href="intent:#Intent;action=android.settings.TRUST_AGENT_SETTINGS;end" class="btn"><span class="icon">🤝</span><span class="label">Smart Lock / Trust Agents</span></a>
                 <a href="intent:#Intent;action=android.settings.LOCATION_SOURCE_SETTINGS;end" class="btn"><span class="icon">📍</span><span class="label">Location Settings</span></a>
                 <a href="intent:#Intent;action=android.settings.MANAGE_DEVICE_ADMINS;end" class="btn"><span class="icon">👨‍💼</span><span class="label">Device Admin Apps</span></a>
                 <a href="intent:#Intent;action=android.settings.REQUEST_SET_AUTOFILL_SERVICE;end" class="btn"><span class="icon">📋</span><span class="label">Autofill Service Settings</span></a>
                 <a href="intent:#Intent;action=android.settings.PRIVACY_SETTINGS;end" class="btn"><span class="icon">👁️</span><span class="label">Privacy Settings</span></a>
-                <a href="intent:#Intent;component=com.google.android.gms/.auth.uiflows.addaccount.AddAccountActivity;end" class="btn"><span class="icon">➕</span><span class="label">Add Google Account</span></a>
+                <a href="intent:#Intent;action=android.settings.ADD_ACCOUNT_SETTINGS;end" class="btn"><span class="icon">➕</span><span class="label">Add Account (Universal)</span></a>
+                <a href="intent:#Intent;component=com.google.android.gms/.auth.uiflows.addaccount.AddAccountActivity;end" class="btn"><span class="icon">🇬</span><span class="label">Add Google Account (GMS)</span></a>
                 <a href="https://accounts.google.com/signin/recovery" class="btn"><span class="icon">🔄</span><span class="label">Password Recovery Web</span></a>
             </div>
         </div>
@@ -242,14 +272,13 @@
             <h2>🌐 Google Apps</h2>
             <div class="grid">
                 <a href="market://search?q=launcher" class="btn"><span class="icon">🏪</span><span class="label">Google Play Store</span></a>
-                <a href="intent:#Intent;package=com.google.android.gm;end" class="btn"><span class="icon">📨</span><span class="label">Gmail App</span></a>
+                <a href="intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=com.google.android.gm;end" class="btn"><span class="icon">📨</span><span class="label">Gmail App</span></a>
                 <a href="intent://#Intent;action=android.intent.action.VIEW;data=geo:0,0?q=Kyiv;package=com.google.android.apps.maps;end" class="btn"><span class="icon">🗺️</span><span class="label">Google Maps App</span></a>
-                <a href="intent:#Intent;package=com.android.chrome;end" class="btn"><span class="icon">🌐</span><span class="label">Chrome App</span></a>
-                <a href="googlechrome://navigate?url=https://google.com" class="btn"><span class="icon">🔍</span><span class="label">Chrome Navigate URL</span></a>
+                <a href="intent://google.com#Intent;scheme=https;package=com.android.chrome;end" class="btn"><span class="icon">🌐</span><span class="label">Chrome App</span></a>
                 <a href="intent:#Intent;action=android.intent.action.VOICE_COMMAND;package=com.google.android.googlequicksearchbox;end" class="btn"><span class="icon">🎤</span><span class="label">Google Assistant</span></a>
                 <a href="https://www.youtube.com" class="btn"><span class="icon">▶️</span><span class="label">YouTube Web</span></a>
-                <a href="intent:#Intent;package=com.google.android.youtube;end" class="btn"><span class="icon">🎬</span><span class="label">YouTube App</span></a>
-                <a href="intent:#Intent;package=com.google.android.documentsui;end" class="btn"><span class="icon">📁</span><span class="label">Files by Google</span></a>
+                <a href="intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=com.google.android.youtube;end" class="btn"><span class="icon">🎬</span><span class="label">YouTube App</span></a>
+                <a href="intent:#Intent;action=android.intent.action.OPEN_DOCUMENT;type=*/*;end" class="btn"><span class="icon">📁</span><span class="label">System Files Picker</span></a>
                 <a href="https://www.google.com/android/find" class="btn"><span class="icon">📍</span><span class="label">Find My Device Web</span></a>
             </div>
         </div>
@@ -261,240 +290,26 @@
                 <a href="tg://resolve?domain=telegram" class="btn"><span class="icon">✈️</span><span class="label">Telegram (Protocol)</span></a>
                 <a href="intent://#Intent;package=org.telegram.messenger;scheme=tg;end" class="btn"><span class="icon">💬</span><span class="label">Telegram App</span></a>
                 <a href="whatsapp://send?text=" class="btn"><span class="icon">🟢</span><span class="label">WhatsApp</span></a>
-                <a href="intent://#Intent;package=com.instagram.android;scheme=https;end" class="btn"><span class="icon">📸</span><span class="label">Instagram</span></a>
+                <a href="intent://instagram.com/#Intent;package=com.instagram.android;scheme=https;end" class="btn"><span class="icon">📸</span><span class="label">Instagram</span></a>
                 <a href="spotify://search" class="btn"><span class="icon">🎵</span><span class="label">Spotify</span></a>
-                <a href="intent:#Intent;action=com.google.zxing.client.android.SCAN;end" class="btn"><span class="icon">📷</span><span class="label">ZXing QR Scanner</span></a>
                 <a href="samsungapps://ProductDetail/com.rrivenllc.shieldx" class="btn"><span class="icon">🛡️</span><span class="label">Alliance Shield X</span></a>
             </div>
         </div>
 
         <!-- 6. Samsung -->
         <div class="card">
-            <h2>📱 Samsung</h2>
+            <h2>📱 Samsung (One UI)</h2>
             <div class="grid">
                 <a href="samsungapps://" class="btn"><span class="icon">🏪</span><span class="label">Galaxy Store</span></a>
                 <a href="https://galaxystore.samsung.com" class="btn"><span class="icon">🛒</span><span class="label">Galaxy Store Web</span></a>
-                <a href="intent:#Intent;component=com.sec.android.app.myfiles/.MainActivity;end" class="btn"><span class="icon">📁</span><span class="label">My Files</span></a>
-                <a href="intent:#Intent;package=com.sec.android.app.sbrowser;end" class="btn"><span class="icon">🌐</span><span class="label">Samsung Internet</span></a>
-                <a href="intent:#Intent;component=com.android.settings/.password.ChooseLockGeneric;package=com.android.settings;end" class="btn"><span class="icon">🔑</span><span class="label">Set Screen Lock (One UI)</span></a>
+                <a href="intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=com.sec.android.app.myfiles;end" class="btn"><span class="icon">📁</span><span class="label">My Files</span></a>
+                <a href="intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=com.sec.android.app.sbrowser;end" class="btn"><span class="icon">🌐</span><span class="label">Samsung Internet</span></a>
                 <a href="intent:#Intent;package=com.samsung.knox.securefolder;end" class="btn"><span class="icon">🔐</span><span class="label">Secure Folder</span></a>
                 <a href="intent:#Intent;component=com.sec.android.easyMover/.Activities.LaunchActivity;end" class="btn"><span class="icon">📲</span><span class="label">Smart Switch</span></a>
-                <a href="tel:*%230*%23" class="btn"><span class="icon">🛠️</span><span class="label">Service Mode (*#0*#)</span></a>
-                <a href="samsungapps://ProductDetail/com.sec.enterprise.knox.cloudmdm.smdms" class="btn"><span class="icon">☁️</span><span class="label">Knox Cloud MDM Agent</span></a>
+                <a href="samsungapps://ProductDetail/com.sec.enterprise.knox.cloudmdm.smdms" class="btn"><span class="icon">☁️</span><span class="label">Knox Cloud MDM</span></a>
                 <a href="samsungapps://ProductDetail/com.wssyncmldm" class="btn"><span class="icon">🔧</span><span class="label">Samsung Service Mode</span></a>
                 <a href="intent:#Intent;package=com.samsung.android.goodlock;end" class="btn"><span class="icon">✨</span><span class="label">Good Lock</span></a>
                 <a href="intent:#Intent;package=com.samsung.android.app.watchmanager;end" class="btn"><span class="icon">⌚</span><span class="label">Samsung Wearable</span></a>
                 <a href="intent:#Intent;package=com.samsung.android.voc;action=android.intent.action.VIEW;end" class="btn"><span class="icon">👥</span><span class="label">Samsung Members</span></a>
-                <a href="intent:#Intent;package=com.sec.android.app.launcher;end" class="btn"><span class="icon">🎨</span><span class="label">Samsung One UI Home</span></a>
-                <a href="intent:#Intent;package=com.samsung.android.app.notes;end" class="btn"><span class="icon">📝</span><span class="label">Samsung Notes</span></a>
-                <a href="intent:#Intent;package=com.sec.android.app.popupcalculator;end" class="btn"><span class="icon">🔢</span><span class="label">Popup Calculator</span></a>
-            </div>
-        </div>
-
-        <!-- 7. Motorola -->
-        <div class="card">
-            <h2>Ⓜ️ Motorola</h2>
-            <div class="grid">
-                <a href="intent:#Intent;component=com.motorola.moto/.MainActivity;end" class="btn"><span class="icon">Ⓜ️</span><span class="label">Moto App (Hub)</span></a>
-                <a href="intent:#Intent;component=com.motorola.actions/.MainActivity;end" class="btn"><span class="icon">👋</span><span class="label">Moto Actions / Gestures</span></a>
-                <a href="intent:#Intent;component=com.motorola.modo/.SettingsActivity;end" class="btn"><span class="icon">👀</span><span class="label">Moto Peek Display</span></a>
-                <a href="intent:#Intent;package=com.motorola.secure;end" class="btn"><span class="icon">🛡️</span><span class="label">Moto Secure</span></a>
-                <a href="intent:#Intent;component=com.motorola.camera2/.BlurActivity;end" class="btn"><span class="icon">📷</span><span class="label">Moto Camera</span></a>
-                <a href="intent:#Intent;package=com.motorola.launcher3;end" class="btn"><span class="icon">🏠</span><span class="label">Motorola Launcher</span></a>
-                <a href="intent:#Intent;package=com.motorola.audiomonitor;end" class="btn"><span class="icon">🎧</span><span class="label">Dolby Audio Enhancement</span></a>
-                <a href="intent:#Intent;package=com.motorola.help;end" class="btn"><span class="icon">❓</span><span class="label">Moto Help / Support</span></a>
-            </div>
-        </div>
-
-        <!-- 8. Xiaomi (MIUI / HyperOS) - ОНОВЛЕНО ТА РОЗШИРЕНО -->
-        <div class="card">
-            <h2>🟠 Xiaomi (MIUI / HyperOS)</h2>
-            <div class="grid">
-                <a href="intent:#Intent;action=android.intent.action.MAIN;package=com.miui.securitycenter;end" class="btn"><span class="icon">🛡️</span><span class="label">Security Dashboard (Main)</span></a>
-                <a href="intent:#Intent;component=com.miui.securitycenter/com.miui.securityscan.MainActivity;end" class="btn"><span class="icon">🔍</span><span class="label">Security Scan Activity</span></a>
-                <a href="intent:#Intent;component=com.miui.securityadd/.handover.HandOverActivity;end" class="btn"><span class="icon">👥</span><span class="label">Second Space (Другий простір)</span></a>
-                <a href="intent:#Intent;component=com.miui.securitycore/com.miui.enterprise.settings.ui.EnterpriseSettingsActivity;end" class="btn"><span class="icon">🏢</span><span class="label">Enterprise Space Alt</span></a>
-                <a href="intent:#Intent;component=com.miui.securitycore/com.miui.securityscan.dualapp.DualAppActivity;end" class="btn"><span class="icon">📑</span><span class="label">Dual Apps (Клонування)</span></a>
-                <a href="intent:#Intent;component=com.miui.securitycenter/com.miui.applicationlock.AppLockSettingActivity;end" class="btn"><span class="icon">🔒</span><span class="label">App Lock Settings</span></a>
-                <a href="tel:*%23*%236484%23*%23" class="btn"><span class="icon">🛠️</span><span class="label">Hardware CIT Test (*#*#6484#*#*)</span></a>
-                <a href="intent:#Intent;component=com.miui.cit/.CitLauncherActivity;end" class="btn"><span class="icon">🧪</span><span class="label">CIT Test Activity</span></a>
-                <a href="intent:#Intent;component=com.xiaomi.account/.ui.LoginNotificationActivity;end" class="btn"><span class="icon">👤</span><span class="label">Mi Account Login Screen</span></a>
-                <a href="intent:#Intent;action=android.settings.SYNC_SETTINGS;package=com.xiaomi.account;end" class="btn"><span class="icon">🔄</span><span class="label">Mi Account Sync Settings</span></a>
-                <a href="intent:#Intent;component=com.miui.cloudservice/.ui.MiCloudMainActivity;end" class="btn"><span class="icon">☁️</span><span class="label">Mi Cloud Storage</span></a>
-                <a href="mimarket://browse" class="btn"><span class="icon">🏪</span><span class="label">GetApps Store (mimarket://)</span></a>
-                <a href="themestore://home" class="btn"><span class="icon">🎨</span><span class="label">Themes Store (themestore://)</span></a>
-                <a href="intent:#Intent;package=com.android.thememanager;end" class="btn"><span class="icon">🖼️</span><span class="label">Theme Manager Intent</span></a>
-                <a href="intent:#Intent;package=com.mi.android.globalFileexplorer;end" class="btn"><span class="icon">📂</span><span class="label">Mi File Manager</span></a>
-                <a href="intent:#Intent;package=com.xiaomi.midrop;end" class="btn"><span class="icon">🚀</span><span class="label">ShareMe (Mi Drop)</span></a>
-                <a href="intent:#Intent;package=com.mi.android.globallauncher;end" class="btn"><span class="icon">🏠</span><span class="label">MIUI / HyperOS Launcher</span></a>
-                <a href="intent:#Intent;component=com.android.updater/.MainActivity;end" class="btn"><span class="icon">🔄</span><span class="label">System Updater</span></a>
-            </div>
-        </div>
-
-        <!-- 9. OnePlus -->
-        <div class="card">
-            <h2>🔴 OnePlus</h2>
-            <div class="grid">
-                <a href="intent:#Intent;component=com.oneplus.games/.ui.MainActivity;end" class="btn"><span class="icon">🎮</span><span class="label">OnePlus Games (Game Space)</span></a>
-                <a href="intent:#Intent;component=com.oneplus.backuprestore/.activity.BootActivity;end" class="btn"><span class="icon">📲</span><span class="label">OnePlus Switch / Clone Phone</span></a>
-                <a href="intent:#Intent;action=com.oneplus.gesture.GESTURE_SETTINGS;end" class="btn"><span class="icon">👆</span><span class="label">Quick Gestures Settings</span></a>
-                <a href="intent:#Intent;package=net.oneplus.launcher;end" class="btn"><span class="icon">🏠</span><span class="label">OnePlus Launcher</span></a>
-                <a href="intent:#Intent;package=com.oneplus.note;end" class="btn"><span class="icon">📝</span><span class="label">OnePlus Notes</span></a>
-                <a href="intent:#Intent;package=com.oneplus.gallery;end" class="btn"><span class="icon">🖼️</span><span class="label">OnePlus Gallery</span></a>
-            </div>
-        </div>
-
-        <!-- 10. OPPO -->
-        <div class="card">
-            <h2>🟢 OPPO</h2>
-            <div class="grid">
-                <a href="intent:#Intent;component=com.coloros.phonemanager/.MainActivity;end" class="btn"><span class="icon">🛡️</span><span class="label">Phone Manager (ColorOS)</span></a>
-                <a href="intent:#Intent;component=com.nearme.gamecenter/.ui.MainActivity;end" class="btn"><span class="icon">🎮</span><span class="label">HeyTap Games / Game Center</span></a>
-                <a href="market://details?id=com.oppo.market" class="btn"><span class="icon">🏪</span><span class="label">OPPO App Market</span></a>
-                <a href="intent:#Intent;package=com.coloros.safecenter;end" class="btn"><span class="icon">🔐</span><span class="label">SafeCenter / Privacy</span></a>
-                <a href="intent:#Intent;package=com.oppo.launcher;end" class="btn"><span class="icon">🏠</span><span class="label">OPPO Launcher</span></a>
-                <a href="intent:#Intent;package=com.coloros.filemanager;end" class="btn"><span class="icon">📁</span><span class="label">OPPO File Manager</span></a>
-            </div>
-        </div>
-
-        <!-- 11. Infinix -->
-        <div class="card">
-            <h2>⚡ Infinix (XOS)</h2>
-            <div class="grid">
-                <a href="intent:#Intent;component=com.transsion.phonemaster/.MainActivity;end" class="btn"><span class="icon">🛡️</span><span class="label">Phone Master</span></a>
-                <a href="intent:#Intent;component=com.transsion.palmsstore/.MainActivity;end" class="btn"><span class="icon">🏪</span><span class="label">Palm Store</span></a>
-                <a href="intent:#Intent;component=com.transsion.magicshow/.MainActivity;end" class="btn"><span class="icon">🎨</span><span class="label">XTheme (Magic Show)</span></a>
-                <a href="tel:*%2385%23" class="btn"><span class="icon">🔑</span><span class="label">Secret Code *#85#</span></a>
-                <a href="intent:#Intent;package=com.transsion.XOSLauncher;end" class="btn"><span class="icon">🏠</span><span class="label">XOS Launcher</span></a>
-                <a href="intent:#Intent;package=com.transsion.filemanager;end" class="btn"><span class="icon">📁</span><span class="label">Transsion File Manager</span></a>
-            </div>
-        </div>
-
-        <!-- 12. Huawei -->
-        <div class="card">
-            <h2>🌸 Huawei (EMUI / HarmonyOS)</h2>
-            <div class="grid">
-                <a href="appmarket://details?id=com.huawei.appmarket" class="btn"><span class="icon">🏪</span><span class="label">Huawei AppGallery</span></a>
-                <a href="intent://details?id=com.huawei.appmarket#Intent;scheme=appmarket;package=com.huawei.appmarket;end" class="btn"><span class="icon">🛒</span><span class="label">AppGallery Intent</span></a>
-                <a href="intent:#Intent;component=com.huawei.systemmanager/.mainscreen.MainScreenActivity;end" class="btn"><span class="icon">🛡️</span><span class="label">Huawei Optimizer / Phone Mgr</span></a>
-                <a href="intent:#Intent;component=com.huawei.health/.MainActivity;end" class="btn"><span class="icon">❤️</span><span class="label">Huawei Health</span></a>
-                <a href="intent:#Intent;package=com.huawei.android.launcher;end" class="btn"><span class="icon">🏠</span><span class="label">Huawei Home Launcher</span></a>
-                <a href="intent:#Intent;package=com.huawei.hidisk;end" class="btn"><span class="icon">📁</span><span class="label">Huawei Files</span></a>
-            </div>
-        </div>
-
-        <!-- 13. LG -->
-        <div class="card">
-            <h2>📱 LG (LG UX)</h2>
-            <div class="grid">
-                <a href="intent:#Intent;component=com.lge.qmemoplus/.ui.NoteListActivity;end" class="btn"><span class="icon">📝</span><span class="label">QuickMemo+</span></a>
-                <a href="intent:#Intent;component=com.lge.sizequsercases/.cleanmaster.CleanMasterActivity;end" class="btn"><span class="icon">🧹</span><span class="label">LG Smart Cleaning</span></a>
-                <a href="intent:#Intent;package=com.lge.launcher3;end" class="btn"><span class="icon">🏠</span><span class="label">LG Home Launcher</span></a>
-                <a href="intent:#Intent;package=com.lge.filemanager;end" class="btn"><span class="icon">📁</span><span class="label">LG File Manager</span></a>
-            </div>
-        </div>
-
-        <!-- 14. Sony -->
-        <div class="card">
-            <h2>📷 Sony (Xperia)</h2>
-            <div class="grid">
-                <a href="intent:#Intent;component=com.sonymobile.photopro/.MainActivity;end" class="btn"><span class="icon">📸</span><span class="label">Photography Pro</span></a>
-                <a href="intent:#Intent;component=com.sonymobile.cinemapro/.MainActivity;end" class="btn"><span class="icon">🎥</span><span class="label">Cinema Pro</span></a>
-                <a href="intent:#Intent;component=com.sonymobile.gameenhancer/.MainActivity;end" class="btn"><span class="icon">🎮</span><span class="label">Game Enhancer</span></a>
-                <a href="intent:#Intent;package=com.sonymobile.home;end" class="btn"><span class="icon">🏠</span><span class="label">Xperia Home Launcher</span></a>
-                <a href="intent:#Intent;package=com.sonyericsson.music;end" class="btn"><span class="icon">🎵</span><span class="label">Sony Music (Walkman)</span></a>
-            </div>
-        </div>
-
-        <!-- 15. HTC -->
-        <div class="card">
-            <h2>📟 HTC (Sense)</h2>
-            <div class="grid">
-                <a href="intent:#Intent;component=com.htc.launcher/.launcher.Launcher;end" class="btn"><span class="icon">🏠</span><span class="label">Sense Home / BlinkFeed</span></a>
-                <a href="intent:#Intent;component=com.htc.cs/.MainActivity;end" class="btn"><span class="icon">❓</span><span class="label">HTC Help / Service</span></a>
-                <a href="intent:#Intent;package=com.htc.camera;end" class="btn"><span class="icon">📷</span><span class="label">HTC Camera</span></a>
-            </div>
-        </div>
-
-        <!-- 16. Nokia -->
-        <div class="card">
-            <h2>📱 Nokia (HMD)</h2>
-            <div class="grid">
-                <a href="intent:#Intent;component=com.hmdglobal.support/.MainActivity;end" class="btn"><span class="icon">ℹ️</span><span class="label">My Phone / Device Support</span></a>
-                <a href="intent:#Intent;component=com.hmdglobal.app.camera/.CameraActivity;end" class="btn"><span class="icon">📷</span><span class="label">HMD Camera App</span></a>
-                <a href="intent:#Intent;package=com.google.android.apps.nexuslauncher;end" class="btn"><span class="icon">🏠</span><span class="label">Android One Launcher</span></a>
-            </div>
-        </div>
-
-        <!-- 17. Asus -->
-        <div class="card">
-            <h2>⚡ Asus (ZenUI / ROG)</h2>
-            <div class="grid">
-                <a href="intent:#Intent;component=com.asus.armourygrid/.MainActivity;end" class="btn"><span class="icon">🎮</span><span class="label">ROG Armoury Crate</span></a>
-                <a href="intent:#Intent;component=com.asus.mobilemanager/.MainActivity;end" class="btn"><span class="icon">🛡️</span><span class="label">Asus Mobile Manager</span></a>
-                <a href="intent:#Intent;component=com.asus.twinapps/.MainActivity;end" class="btn"><span class="icon">👥</span><span class="label">Twin Apps Manager</span></a>
-                <a href="intent:#Intent;package=com.asus.launcher;end" class="btn"><span class="icon">🏠</span><span class="label">ZenUI Launcher</span></a>
-                <a href="intent:#Intent;package=com.asus.filemanager;end" class="btn"><span class="icon">📁</span><span class="label">Asus File Manager</span></a>
-            </div>
-        </div>
-
-        <!-- 18. Realme -->
-        <div class="card">
-            <h2>🟡 Realme (realme UI)</h2>
-            <div class="grid">
-                <a href="intent:#Intent;component=com.coloros.gamespace/.ui.MainActivity;end" class="btn"><span class="icon">🎮</span><span class="label">Realme Game Space</span></a>
-                <a href="intent:#Intent;component=com.coloros.phonemanager/.MainActivity;end" class="btn"><span class="icon">🛡️</span><span class="label">Realme Phone Manager</span></a>
-                <a href="intent:#Intent;component=com.nearme.themestore/.MainActivity;end" class="btn"><span class="icon">🎨</span><span class="label">HeyTap Theme Store</span></a>
-                <a href="intent:#Intent;package=com.realme.securitycheck;end" class="btn"><span class="icon">🔐</span><span class="label">Security & App Lock</span></a>
-            </div>
-        </div>
-
-        <!-- 19. Google Pixel -->
-        <div class="card">
-            <h2>📱 Google Pixel</h2>
-            <div class="grid">
-                <a href="intent:#Intent;component=com.google.android.apps.tips/.MainActivity;end" class="btn"><span class="icon">💡</span><span class="label">Pixel Tips & Features</span></a>
-                <a href="intent:#Intent;component=com.google.android.apps.recorder/.MainActivity;end" class="btn"><span class="icon">🎙️</span><span class="label">Google Recorder</span></a>
-                <a href="intent:#Intent;component=com.google.android.apps.safetyhub/.MainActivity;end" class="btn"><span class="icon">🆘</span><span class="label">Personal Safety Hub</span></a>
-                <a href="intent:#Intent;action=android.intent.action.SET_WALLPAPER;package=com.google.android.apps.wallpaper;end" class="btn"><span class="icon">🎨</span><span class="label">Wallpaper & Style</span></a>
-                <a href="intent:#Intent;package=com.google.android.apps.nexuslauncher;end" class="btn"><span class="icon">🏠</span><span class="label">Pixel Launcher</span></a>
-            </div>
-        </div>
-
-    </div>
-
-    <footer>
-        <p>Android Activity & Intent Portal • Оптимізовано для мобільних браузерів та Captive Portal</p>
-    </footer>
-
-    <script>
-        function filterItems() {
-            const query = document.getElementById('searchInput').value.toLowerCase();
-            const cards = document.querySelectorAll('.card');
-
-            cards.forEach(card => {
-                const buttons = card.querySelectorAll('.btn');
-                let cardHasMatch = false;
-
-                buttons.forEach(btn => {
-                    const text = btn.innerText.toLowerCase();
-                    if (text.includes(query)) {
-                        btn.style.display = 'flex';
-                        cardHasMatch = true;
-                    } else {
-                        btn.style.display = 'none';
-                    }
-                });
-
-                const cardTitle = card.querySelector('h2').innerText.toLowerCase();
-                if (cardTitle.includes(query)) {
-                    cardHasMatch = true;
-                    buttons.forEach(btn => btn.style.display = 'flex');
-                }
-
-                card.style.display = cardHasMatch ? 'block' : 'none';
-            });
-        }
-    </script>
-</body>
-</html>
+                <a href="intent:#Intent;package=com.sec.android.app.launcher;end" class="btn"><span class="icon">🎨</span><span class="label">One UI Home</span></a>
+                <a href="intent:#Intent;pack
