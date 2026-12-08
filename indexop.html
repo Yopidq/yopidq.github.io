@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>My Files Launcher</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+        }
+        button {
+            display: block;
+            width: 300px;
+            margin: 10px auto;
+            padding: 15px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Open APP</h2>
+
+<button onclick="openIntent('intent://com.google.android.youtube/#Intent;scheme=android-app;end')">
+    Open YouTube App
+</button>
+
+<button onclick="openIntent('intent://com.sec.android.app.myfiles/#Intent;scheme=android-app;end')">
+    Open My Files
+</button>
+
+<button onclick="openIntent('intent://com.android.settings/#Intent;scheme=android-app;end')">
+    Open Setting App
+</button>
+
+<button onclick="openIntent('intent://de.szalkowski.activitylauncher/#Intent;scheme=android-app;end')">
+    Open Activity Launcher
+</button>
+
+<button onclick="openIntent('intent://com.jami.tool.play.services.hidden.settings/#Intent;scheme=android-app;end')">
+    Open Hidden Settings
+</button>
+
+<button onclick="openIntent('intent://com.android.settings/#Intent;scheme=android-app;end')">
+    Apps (через Settings)
+</button>
+
+<button onclick="openIntent('intent://#Intent;scheme=android-app;action=android.settings.APPLICATION_DETAILS_SETTINGS;S.browser_fallback_url=package:com.jami.tool.play.services.hidden.settings;end')">
+    App Info (test)
+</button>
+
+
+<button onclick="openIntent('intent:#Intent;component=com.android.settings/.SubSettings;S.:settings:show_fragment=com.android.settings.development.WirelessDebuggingFragment;S.:settings:show_fragment_title=Бездротове%20налагодження;end')">
+    налагодження 
+</button>
+
+
+
+<script>
+function openIntent(url) {
+    window.location.href = url;
+}
+</script>
+
+</body>
+</html>
